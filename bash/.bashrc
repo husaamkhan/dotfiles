@@ -56,3 +56,4 @@ alias meshlab='meshlab -platform xcb'
 
 # opencode
 export PATH=/home/husaamkhan/.opencode/bin:$PATH
+export PATH="$HOME/.cargo/bin:$PATH"

@@ -26,6 +26,7 @@ plug('vim-airline/vim-airline-themes')
 -- Theme
 plug('Shatur/neovim-ayu')
 plug('scottmckendry/cyberdream.nvim')
+plug('ellisonleao/gruvbox.nvim')
 
 -- Telescope
 plug('nvim-lua/plenary.nvim')
@@ -55,16 +56,12 @@ plug('NeogitOrg/neogit')
 vim.call('plug#end')
 
 -- =====================================================
--- PALETTE
+-- PALETTE (cyberdream — commented out, kept for reference)
 -- =====================================================
--- Must be after plug#end so cyberdream is on the runtimepath.
--- vim.g.palette_* globals are also set for Vimscript access (e.g. airline theme).
-
-local p = require('cyberdream.colors').default
-
-for key, value in pairs(p) do
-	vim.g['palette_' .. key] = value
-end
+-- local p = require('cyberdream.colors').default
+-- for key, value in pairs(p) do
+-- 	vim.g['palette_' .. key] = value
+-- end
 
 
 -- =====================================================
@@ -72,7 +69,7 @@ end
 -- =====================================================
 
 vim.opt.background = 'dark'
-vim.cmd('colorscheme cyberdream')
+vim.cmd('colorscheme gruvbox')
 
 vim.opt.relativenumber 	= true
 vim.opt.number         	= true
@@ -114,6 +111,10 @@ vim.opt.expandtab   = false
 
 -- Prevent Python ftplugin from overriding indent settings
 vim.g.python_recommended_style = 0
+
+-- Wrap lines at column 80
+vim.opt.wrap		= true
+vim.opt.textwidth	= 80
 
 -- Disables in-editor error diagnostics
 vim.diagnostic.config({
@@ -249,7 +250,8 @@ vim.api.nvim_create_autocmd('FileType', {
 -- AIRLINE
 -- =====================================================
 
-vim.g.airline_theme = 'cyberdream_custom'
+-- vim.g.airline_theme = 'cyberdream_custom'
+vim.g.airline_theme = 'base16_gruvbox_dark_hard'
 vim.g['airline#extensions#tabline#enabled']      = 1
 vim.g['airline#extensions#tabline#show_buffers'] = 1
 vim.g['airline#extensions#tabline#show_tabs']    = 0
