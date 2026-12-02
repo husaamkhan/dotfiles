@@ -53,6 +53,9 @@ plug('mg979/vim-visual-multi')
 -- Git
 plug('NeogitOrg/neogit')
 
+-- Smoother scrolling
+plug('declancm/cinnamon.nvim')
+
 vim.call('plug#end')
 
 -- =====================================================
@@ -85,6 +88,9 @@ vim.opt.laststatus  	= 2
 
 vim.opt.scrolloff 	= 8
 
+-- Auto-equalize split sizes when opening or closing a window
+vim.opt.equalalways	= true
+
 vim.opt.encoding 	= 'utf-8'
 
 -- Some servers have issues with backup files, see #649
@@ -103,9 +109,9 @@ vim.opt.undofile 	= true
 -- Allows incrementing/decrementing letters
 vim.opt.nrformats:append("alpha")
 
--- Real tabs, 8 wide
-vim.opt.tabstop     = 8
-vim.opt.shiftwidth  = 8
+-- Real tabs, 4 wide
+vim.opt.tabstop     = 4
+vim.opt.shiftwidth  = 4
 vim.opt.softtabstop = 0
 vim.opt.expandtab   = false
 
@@ -115,6 +121,15 @@ vim.g.python_recommended_style = 0
 -- Wrap lines at column 80
 vim.opt.wrap		= true
 vim.opt.textwidth	= 80
+vim.opt.formatoptions:append('t')  -- auto-wrap text at textwidth
+
+-- Enforce formatoptions after filetype plugins override them
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = '*',
+	callback = function()
+		vim.opt_local.formatoptions:append('tp')
+	end,
+})
 
 -- Disables in-editor error diagnostics
 vim.diagnostic.config({
@@ -182,10 +197,20 @@ vim.opt.signcolumn = 'yes'
 vim.opt.completeopt = { 'menuone', 'noselect', 'popup' }
 
 vim.diagnostic.config({
-	virtual_text = true,
+	virtual_text = false,
 	signs        = true,
 	underline    = true,
 })
+
+-- Toggle diagnostic virtual text with <leader>td
+local diagnostics_enabled = false
+map('n', '<leader>td', function()
+	diagnostics_enabled = not diagnostics_enabled
+	vim.diagnostic.config({
+		virtual_text = diagnostics_enabled,
+	})
+	vim.notify('Diagnostic messages ' .. (diagnostics_enabled and 'enabled' or 'disabled'))
+end)
 
 local on_attach = function(client, bufnr)
 	client.server_capabilities.semanticTokensProvider = nil
@@ -194,12 +219,23 @@ local on_attach = function(client, bufnr)
 	vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
 	map('i', '<C-Space>', vim.lsp.completion.get, opts)
 
-	-- Trigger LSP completion after typing 1+ keyword character
+	-- Trigger completion when typing a keyword word, or after a server
+	-- trigger character like '(' or ','. Stays quiet on blank/indented lines.
 	vim.api.nvim_create_autocmd('TextChangedI', {
 		buffer = bufnr,
 		callback = function()
-			local word = vim.fn.matchstr(vim.fn.getline('.'), '\\k\\+$')
-			if #word >= 1 then vim.lsp.completion.get() end
+			local line     = vim.fn.getline('.')
+			local col      = vim.fn.col('.') - 1
+			local before   = line:sub(1, col)
+			local in_word  = before:match('%k+$') ~= nil
+			local triggers = (
+				client.server_capabilities.completionProvider or {}
+			).triggerCharacters or {}
+			local last_char  = before:sub(-1)
+			local is_trigger = vim.tbl_contains(triggers, last_char)
+			if in_word or is_trigger then
+				vim.lsp.completion.get()
+			end
 		end,
 	})
 
@@ -315,6 +351,16 @@ vim.api.nvim_create_autocmd('BufEnter', {
 	end,
 })
 
+
+-- =====================================================
+-- CINNAMON
+-- =====================================================
+require('cinnamon').setup({
+	keymaps = {
+		basic = true,
+		extra = false,
+	},
+})
 
 -- =====================================================
 -- VIM VISUAL MULTI
