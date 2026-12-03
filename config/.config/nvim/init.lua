@@ -131,6 +131,14 @@ vim.api.nvim_create_autocmd('FileType', {
 	end,
 })
 
+-- Python files use spaces to match black's output.
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = 'python',
+	callback = function()
+		vim.opt_local.expandtab = true
+	end,
+})
+
 -- Disables in-editor error diagnostics
 vim.diagnostic.config({
 	virtual_text = false,
