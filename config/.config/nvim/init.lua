@@ -224,28 +224,21 @@ local on_attach = function(client, bufnr)
 	client.server_capabilities.semanticTokensProvider = nil
 	local opts = { buffer = bufnr, silent = true }
 
-	vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
-	map('i', '<C-Space>', vim.lsp.completion.get, opts)
+	local completion_provider = client.server_capabilities.completionProvider
 
-	-- Trigger completion when typing a keyword word, or after a server
-	-- trigger character like '(' or ','. Stays quiet on blank/indented lines.
-	vim.api.nvim_create_autocmd('TextChangedI', {
-		buffer = bufnr,
-		callback = function()
-			local line     = vim.fn.getline('.')
-			local col      = vim.fn.col('.') - 1
-			local before   = line:sub(1, col)
-			local in_word  = before:match('%k+$') ~= nil
-			local triggers = (
-				client.server_capabilities.completionProvider or {}
-			).triggerCharacters or {}
-			local last_char  = before:sub(-1)
-			local is_trigger = vim.tbl_contains(triggers, last_char)
-			if in_word or is_trigger then
-				vim.lsp.completion.get()
-			end
-		end,
-	})
+	if completion_provider then
+		local trigger_characters = {}
+
+		for character in ('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'):gmatch('.') do
+			table.insert(trigger_characters, character)
+		end
+
+		completion_provider.triggerCharacters = completion_provider.triggerCharacters or {}
+		vim.list_extend(completion_provider.triggerCharacters, trigger_characters)
+
+		vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
+		map('i', '<C-Space>', vim.lsp.completion.get, opts)
+	end
 
 	map('n', 'gd',          vim.lsp.buf.definition,      opts)
 	map('n', 'gy',          vim.lsp.buf.type_definition,  opts)
