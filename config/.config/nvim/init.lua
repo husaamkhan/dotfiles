@@ -27,6 +27,7 @@ plug('vim-airline/vim-airline-themes')
 plug('Shatur/neovim-ayu')
 plug('scottmckendry/cyberdream.nvim')
 plug('ellisonleao/gruvbox.nvim')
+plug('rebelot/kanagawa.nvim')
 
 -- Telescope
 plug('nvim-lua/plenary.nvim')
@@ -72,7 +73,7 @@ vim.call('plug#end')
 -- =====================================================
 
 vim.opt.background = 'dark'
-vim.cmd('colorscheme gruvbox')
+vim.cmd('colorscheme kanagawa')
 
 vim.opt.relativenumber 	= true
 vim.opt.number         	= true
@@ -283,12 +284,24 @@ vim.api.nvim_create_autocmd('FileType', {
 	end,
 })
 
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
+	callback = function()
+		vim.lsp.start({
+			name      = 'ts_ls',
+			cmd       = { 'typescript-language-server', '--stdio' },
+			on_attach = on_attach,
+			root_dir  = vim.fs.root(0, { 'package.json', 'tsconfig.json', 'jsconfig.json', '.git' }),
+		})
+	end,
+})
+
 -- =====================================================
 -- AIRLINE
 -- =====================================================
 
 -- vim.g.airline_theme = 'cyberdream_custom'
-vim.g.airline_theme = 'base16_gruvbox_dark_hard'
+vim.g.airline_theme = 'wombat'
 vim.g['airline#extensions#tabline#enabled']      = 1
 vim.g['airline#extensions#tabline#show_buffers'] = 1
 vim.g['airline#extensions#tabline#show_tabs']    = 0
