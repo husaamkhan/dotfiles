@@ -301,7 +301,7 @@ vim.api.nvim_create_autocmd('FileType', {
 -- =====================================================
 
 -- vim.g.airline_theme = 'cyberdream_custom'
-vim.g.airline_theme = 'wombat'
+vim.g.airline_theme = 'nord_minimal'
 vim.g['airline#extensions#tabline#enabled']      = 1
 vim.g['airline#extensions#tabline#show_buffers'] = 1
 vim.g['airline#extensions#tabline#show_tabs']    = 0

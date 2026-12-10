@@ -45,7 +45,7 @@ alias editvim='cd ~/.dotfiles && vi ~/.config/nvim/init.lua && wait && cd -'
 
 alias so='source ~/.bashrc'
 
-alias vactivate='source ./venv/bin/activate'
+alias vactivate='source ./.venv/bin/activate'
 
 alias vi='nvim'
 alias kiro-cli='kiro-cli --classic'
