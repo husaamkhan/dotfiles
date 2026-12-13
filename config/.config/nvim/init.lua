@@ -10,6 +10,7 @@
 --   AIRLINE
 --   OIL
 --   VIM VISUAL MULTI
+--   MARKDOWN PREVIEW
 
 -- =====================================================
 -- PLUGINS
@@ -56,6 +57,11 @@ plug('NeogitOrg/neogit')
 
 -- Smoother scrolling
 plug('declancm/cinnamon.nvim')
+
+-- Markdown Preview
+plug('iamcco/markdown-preview.nvim', {
+    ['do'] = 'cd app && yarn install'
+})
 
 vim.call('plug#end')
 
@@ -365,7 +371,6 @@ vim.api.nvim_create_autocmd('BufEnter', {
 	end,
 })
 
-
 -- =====================================================
 -- CINNAMON
 -- =====================================================
@@ -381,3 +386,126 @@ require('cinnamon').setup({
 -- =====================================================
 vim.g.VM_theme = 'codedark'
 
+-- =====================================================
+-- PEEK
+-- =====================================================
+require('peek').setup({
+  auto_load = true,         -- whether to automatically load preview when
+                            -- entering another markdown buffer
+  close_on_bdelete = true,  -- close preview window on buffer delete
+
+  syntax = true,            -- enable syntax highlighting, affects performance
+
+  theme = 'dark',           -- 'dark' or 'light'
+
+  update_on_change = true,
+
+  app = 'webview',          -- 'webview', 'browser', string or a table of strings
+                            -- explained below
+
+  filetype = { 'markdown' },-- list of filetypes to recognize as markdown
+
+  -- relevant if update_on_change is true
+  throttle_at = 200000,     -- start throttling when file exceeds this
+                            -- amount of bytes in size
+  throttle_time = 'auto',   -- minimum amount of time in milliseconds
+                            -- that has to pass before starting new render
+})
+
+-- =====================================================
+-- MARKDOWN PREVIEW
+-- =====================================================
+-- set to 1, nvim will open the preview window after entering the Markdown buffer
+-- default: 0
+vim.g.mkdp_auto_start = 0
+
+-- set to 1, the nvim will auto close current preview window when changing
+-- from Markdown buffer to another buffer
+-- default: 1
+vim.g.mkdp_auto_close = 1
+
+-- set to 1, Vim will refresh Markdown when saving the buffer or
+-- when leaving insert mode. Default 0 is auto-refresh Markdown as you edit or
+-- move the cursor
+-- default: 0
+vim.g.mkdp_refresh_slow = 0
+
+-- set to 1, the MarkdownPreview command can be used for all files,
+-- by default it can be use in Markdown files only
+-- default: 0
+vim.g.mkdp_command_for_global = 0
+
+-- set to 1, the preview server is available to others in your network.
+-- By default, the server listens on localhost (127.0.0.1)
+-- default: 0
+vim.g.mkdp_open_to_the_world = 0
+
+-- use custom IP to open preview page.
+-- default empty
+vim.g.mkdp_open_ip = ''
+
+-- specify browser to open preview page
+-- default: ''
+vim.g.mkdp_browser = ''
+
+-- set to 1, echo preview page URL in command line when opening preview page
+-- default is 0
+vim.g.mkdp_echo_preview_url = 0
+
+-- a custom Vim function name to open preview page
+-- default is empty
+vim.g.mkdp_browserfunc = ''
+
+-- options for Markdown rendering
+vim.g.mkdp_preview_options = {
+    mkit = {},
+    katex = {},
+    uml = {},
+    maid = {},
+    disable_sync_scroll = 0,
+    sync_scroll_type = 'middle',
+    hide_yaml_meta = 1,
+    sequence_diagrams = {},
+    flowchart_diagrams = {},
+    content_editable = false,
+    disable_filename = 0,
+    toc = {}
+}
+
+-- use a custom Markdown style. Must be an absolute path
+vim.g.mkdp_markdown_css = ''
+
+-- use a custom highlight style. Must be an absolute path
+vim.g.mkdp_highlight_css = ''
+
+-- use a custom port to start server or empty for random
+vim.g.mkdp_port = ''
+
+-- preview page title
+-- ${name} will be replaced with the file name
+vim.g.mkdp_page_title = '「${name}」'
+
+-- use a custom location for images
+vim.g.mkdp_images_path = '/home/user/.markdown_images'
+
+-- recognized filetypes
+-- these filetypes will have MarkdownPreview... commands
+vim.g.mkdp_filetypes = { 'markdown' }
+
+-- set default theme (dark or light)
+-- By default the theme is defined according to the preferences of the system
+vim.g.mkdp_theme = 'dark'
+
+-- combine preview window
+-- default: 0
+-- ensure to set mkdp_auto_close = 0 if enabled
+vim.g.mkdp_combine_preview = 0
+
+-- auto refetch combine preview contents when change markdown buffer
+-- only when mkdp_combine_preview is 1
+vim.g.mkdp_combine_preview_auto_refresh = 1
+
+-- normal/insert
+vim.keymap.set('n', '<C-s>', '<Plug>MarkdownPreview')
+vim.keymap.set('n', '<M-s>', '<Plug>MarkdownPreviewStop')
+vim.keymap.set('n', '<C-p>', '<Plug>MarkdownPreviewToggle')
