@@ -59,8 +59,8 @@ plug('NeogitOrg/neogit')
 plug('declancm/cinnamon.nvim')
 
 -- Markdown Preview
-plug('iamcco/markdown-preview.nvim', {
-    ['do'] = 'cd app && yarn install'
+ plug('iamcco/markdown-preview.nvim', {
+    ['do'] = 'cd app && npx --yes yarn install'
 })
 
 vim.call('plug#end')
@@ -153,6 +153,10 @@ vim.diagnostic.config({
 	underline = false,
 	update_in_insert = false,
 })
+
+-- for markdown preview plugin, doesn't work without this
+-- enables url output
+vim.g.mkdp_echo_preview_url = 1
 
 -- =====================================================
 -- KEYMAPS
@@ -387,32 +391,6 @@ require('cinnamon').setup({
 vim.g.VM_theme = 'codedark'
 
 -- =====================================================
--- PEEK
--- =====================================================
-require('peek').setup({
-  auto_load = true,         -- whether to automatically load preview when
-                            -- entering another markdown buffer
-  close_on_bdelete = true,  -- close preview window on buffer delete
-
-  syntax = true,            -- enable syntax highlighting, affects performance
-
-  theme = 'dark',           -- 'dark' or 'light'
-
-  update_on_change = true,
-
-  app = 'webview',          -- 'webview', 'browser', string or a table of strings
-                            -- explained below
-
-  filetype = { 'markdown' },-- list of filetypes to recognize as markdown
-
-  -- relevant if update_on_change is true
-  throttle_at = 200000,     -- start throttling when file exceeds this
-                            -- amount of bytes in size
-  throttle_time = 'auto',   -- minimum amount of time in milliseconds
-                            -- that has to pass before starting new render
-})
-
--- =====================================================
 -- MARKDOWN PREVIEW
 -- =====================================================
 -- set to 1, nvim will open the preview window after entering the Markdown buffer
@@ -509,3 +487,4 @@ vim.g.mkdp_combine_preview_auto_refresh = 1
 vim.keymap.set('n', '<C-s>', '<Plug>MarkdownPreview')
 vim.keymap.set('n', '<M-s>', '<Plug>MarkdownPreviewStop')
 vim.keymap.set('n', '<C-p>', '<Plug>MarkdownPreviewToggle')
+
