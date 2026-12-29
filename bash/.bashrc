@@ -1,13 +1,14 @@
-
-# Kiro CLI pre block. Keep at the top of this file.
-[[ -f "${HOME}/.local/share/kiro-cli/shell/bashrc.pre.bash" ]] && builtin source "${HOME}/.local/share/kiro-cli/shell/bashrc.pre.bash"
-
 # .bashrc
 
 # Source global definitions
 if [ -f /etc/bashrc ]; then
     . /etc/bashrc
+elif [ -f /etc/bash.bashrc ]; then
+    . /etc/bash.bashrc
 fi
+
+# Coloured prompt
+PS1='\[\e[1;32m\]\u@\h\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ '
 
 # User specific environment
 if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
@@ -28,7 +29,7 @@ if [ -d ~/.bashrc.d ]; then
 fi
 unset rc
 
-export EDITOR="vi"
+export EDITOR="nvim"
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
@@ -36,26 +37,16 @@ alias grep='grep --color=auto'
 alias c='clear'
 alias gt='cat ~/gittoken | xclip -sel clip'
 
-alias df='cd ~/.dotfiles'
+alias dots='cd ~/.dotfiles'
 alias dev='cd ~/dev'
 alias gb='cd ~/dev/gb-emu'
 alias web='cd ~/dev/website'
 
-alias editvim='cd ~/.dotfiles && vi ~/.config/nvim/init.lua && wait && cd -'
+alias editvim='cd ~/.dotfiles && nvim ~/.config/nvim/init.lua; cd -'
+alias editdf='cd ~/.dotfiles && nvim .'
 
 alias so='source ~/.bashrc'
-
 alias vactivate='source ./.venv/bin/activate'
 
-alias vi='nvim'
-alias kiro-cli='kiro-cli --classic'
-
 alias meshlab='meshlab -platform xcb'
-
-# Kiro CLI post block. Keep at the bottom of this file.
-[[ -f "${HOME}/.local/share/kiro-cli/shell/bashrc.post.bash" ]] && builtin source "${HOME}/.local/share/kiro-cli/shell/bashrc.post.bash"
-
-
-# opencode
-export PATH=/home/husaamkhan/.opencode/bin:$PATH
-export PATH="$HOME/.cargo/bin:$PATH"
+alias vi='nvim'

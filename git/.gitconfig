@@ -10,4 +10,4 @@
 [merge]
 	tool = vimdiff
 [credential]
-	helper = /usr/libexec/git-core/git-credential-libsecret
+	helper = libsecret
